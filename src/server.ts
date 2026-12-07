@@ -553,9 +553,6 @@ export function formatContextResults(data: ContextResponse): string {
         formatted += `     ${id}: ${answer.type} ${answer.noul}\n`;
       }
     }
-    if (result.criteria_error) {
-      formatted += `   Criteria error: ${result.criteria_error}\n`;
-    }
     if (result.highlights != null) {
       formatted += `   Highlights:\n${result.highlights}\n`;
     }
@@ -913,8 +910,8 @@ export function createPerplexityServer(serviceOrigin?: string, serverOptions?: P
     highlights: z.object({
       query: z.string()
         .describe("What to look for in each page (1-1024 characters)"),
-      max_tokens_per_url: z.number().int().min(1).max(4096).optional()
-        .describe("Maximum length of each page's highlights in tokens (1-4096, default: 1024)"),
+      max_tokens_per_url: z.number().int().min(1).max(32768).optional()
+        .describe("Maximum length of each page's highlights in tokens (1-32768, default: 1024)"),
     }).strict().optional()
       .describe("Settings for the 'highlights' format. Whenever you set this, also set formats to include 'highlights' (e.g., formats: ['highlights']). A request that sets highlights fails if formats is omitted or does not include 'highlights'."),
     if_modified_since: z.string().optional()
@@ -925,8 +922,8 @@ export function createPerplexityServer(serviceOrigin?: string, serverOptions?: P
       .describe("When true, read only stored copies and never fetch live (default: false). A URL with no stored copy returns status no_content. Requires max_age_seconds above 0. Cannot be combined with snapshot_as_of."),
     snapshot_as_of: z.string().optional()
       .describe("Return each page as stored at or before this RFC 3339 time with a time zone (e.g., '2026-11-01T00:00:00Z'). Must not be in the future or more than 365 days ago. Never fetches live. Cannot be combined with max_age_seconds, cache_only, or if_modified_since."),
-    timeout_ms: z.number().int().min(1000).max(110000).optional()
-      .describe("Time budget in milliseconds for fetching the pages (1000-110000). A URL that does not finish in time returns status crawl_timeout."),
+    timeout_ms: z.number().int().min(1000).max(120000).optional()
+      .describe("Time budget in milliseconds for the whole request, including highlights and criteria (1000-120000, default: 120000). A URL that does not finish in time returns status crawl_timeout. A value too short for the requested highlights, criteria, or snapshot_as_of returns a 400."),
     // Zod drops a record key named __proto__, so the question would not reach
     // the API. Reject it instead of sending a different request.
     criteria: z.record(z.string().refine((id) => id !== "__proto__", "'__proto__' cannot be used as a question ID in this tool"), z.object({
