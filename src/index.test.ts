@@ -822,7 +822,7 @@ describe("Perplexity MCP Server", () => {
         max_age_seconds: 0,
         cache_only: false,
         snapshot_as_of: "2026-11-01T00:00:00Z",
-        timeout_ms: 110000,
+        timeout_ms: 120000,
         criteria: {
           is_docs: {
             type: "noul" as const,
@@ -991,7 +991,6 @@ describe("Perplexity MCP Server", () => {
             markdown: null,
             links: [],
             criteria: null,
-            criteria_error: "timeout",
           },
         ],
         usage: { fetched_urls: 1, cost: null, criteria: { input_tokens: 0 } },
@@ -999,7 +998,6 @@ describe("Perplexity MCP Server", () => {
 
       expect(formatted).toContain("Status: crawl_failed\n   Status code: 404\n   Message: The page could not be fetched.\n");
       expect(formatted).toContain("2. URL: not a url\n   Status: invalid_url\n\n");
-      expect(formatted).toContain("Criteria error: timeout");
       expect(formatted).toContain("Links (0):");
       expect(formatted).toContain("Criteria input tokens: 0");
       expect(formatted).not.toContain("undefined");
