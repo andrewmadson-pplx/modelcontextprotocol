@@ -99,7 +99,8 @@ export interface ContextCriteriaQuestion {
 export interface ContextRequestBody {
   urls: string[];
   formats?: ContextFormat[];
-  highlights?: { query: string; max_tokens_per_url?: number };
+  highlights?: { query: string; max_tokens_per_url?: number; subqueries?: string[] };
+  markdown?: { inline_links?: boolean };
   if_modified_since?: string;
   max_age_seconds?: number;
   cache_only?: boolean;
@@ -117,7 +118,6 @@ export interface ContextResult {
   links?: string[] | null;
   highlights?: string | null;
   criteria?: Record<string, { type: string; noul: number }> | null;
-  criteria_error?: string | null;
 }
 
 export interface ContextUsage {
