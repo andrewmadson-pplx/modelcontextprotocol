@@ -817,7 +817,8 @@ describe("Perplexity MCP Server", () => {
       const request = {
         urls: ["https://example.com/a", "https://example.com/b"],
         formats: ["markdown", "html", "links", "highlights"] as const,
-        highlights: { query: "pricing", max_tokens_per_url: 64 },
+        highlights: { query: "pricing", max_tokens_per_url: 64, subqueries: ["enterprise plan"] },
+        markdown: { inline_links: true },
         if_modified_since: "Thu, 03 Dec 1992 08:37:20 GMT",
         max_age_seconds: 0,
         cache_only: false,

@@ -912,8 +912,15 @@ export function createPerplexityServer(serviceOrigin?: string, serverOptions?: P
         .describe("What to look for in each page (1-1024 characters)"),
       max_tokens_per_url: z.number().int().min(1).max(32768).optional()
         .describe("Maximum length of each page's highlights in tokens (1-32768, default: 1024)"),
+      subqueries: z.array(z.string()).max(4).optional()
+        .describe("Up to 4 more things to find (each 1-1024 characters). query still picks the parts of each page that highlights come from; subqueries help choose the passages kept inside those parts. The query and all subqueries share max_tokens_per_url."),
     }).strict().optional()
       .describe("Settings for the 'highlights' format. Whenever you set this, also set formats to include 'highlights' (e.g., formats: ['highlights']). A request that sets highlights fails if formats is omitted or does not include 'highlights'."),
+    markdown: z.object({
+      inline_links: z.boolean().optional()
+        .describe("When true, links in markdown are written as [text](absolute URL) instead of only their text (default: false). Cannot be combined with snapshot_as_of."),
+    }).strict().optional()
+      .describe("Settings for the 'markdown' format. Allowed only when formats includes 'markdown' or is omitted."),
     if_modified_since: z.string().optional()
       .describe("A metadata last_modified value from an earlier result, in IMF-fixdate form (e.g., 'Thu, 03 Dec 1992 08:37:20 GMT'). Requires exactly one URL and max_age_seconds 0. A page that has not changed returns status not_modified and no content."),
     max_age_seconds: z.number().int().min(0).max(63072000).optional()
